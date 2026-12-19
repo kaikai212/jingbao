@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ① 网络权限：调用 DeepSeek / 视觉模型 HTTP 接口 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ② 悬浮窗权限：游戏内控制台（需用户在设置中手动授予） -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- ③ 前台服务 + 录屏投影：截取《光遇》画面 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- v8.19g292：悬浮窗控制台升级为前台服务（specialUse）——
+         对抗 OplusHansManager：OPPO/一加的后台冻结管理器每 5 秒评估一次，
+         importance=floatWindow（无前台服务）的应用会被反复冻结/解冻，
+         冻结瞬间无障碍服务被 onInterrupt → 正在派发的手势被系统取消 →
+         用户看到"发完消息画面上滑回桌面"（游戏和鲸宝进程都还活着） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- ④ 无障碍权限由 BIND_ACCESSIBILITY_SERVICE 在 service 节点声明 -->
+
+    <!-- ⑤ g106：允许明文 HTTP。
+         targetSdk 34 起系统默认禁止 cleartext，导致「自定义」填本机/局域网模型
+         （http://192.168.x.x:11434/v1 这类）直接连接失败。官方厂商（DeepSeek/豆包/
+         智谱/千问）走的仍是 https，此处只放行不强制，不影响其安全性。 -->
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SkyAI"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".PersonaActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- v8.19g296cg138：人像三级页（单个角色的档案：性格/爱好/爱吃的… 分类标签墙） -->
+        <activity
+            android:name=".PersonDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".SkillActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 分界面：权限 / 运行控制 / 行为设定 / 个性聊天 / 日志 -->
+        <activity
+            android:name=".PermissionsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ControlActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".PersonaChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:label="个性聊天" />
+
+        <activity
+            android:name=".LogsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- v8.19g296cg110：我的记忆 · 3D 记忆星图（主页「我的记忆」入口） -->
+        <activity
+            android:name=".galaxy.MemoryGalaxyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SkyAI" />
+
+        <activity
+            android:name=".ScreenshotCalibActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".DatasetActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ModelActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 透明录屏授权 Activity：悬浮窗启动引擎时自动拉起系统"屏幕录制"授权弹窗 -->
+        <activity
+            android:name=".CaptureAuthActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.SkyAI" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- 录屏采集前台服务 -->
+        <service
+            android:name=".capture.CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- 悬浮窗控制台服务（v8.19g292：升级前台服务，防 OplusHans 冻结） -->
+        <service
+            android:name=".overlay.OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+
+        <!-- 无障碍服务：执行点击 / 滑动 / 文本注入 -->
+        <service
+            android:name=".acc.SkyAccessibilityService"
+            android:exported="true"
+            android:label="@string/acc_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+    </application>
+
+</manifest>

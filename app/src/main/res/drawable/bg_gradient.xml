@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 蓝白主题背景：白色 → 淡蓝渐变 + 极淡蓝/紫色光晕 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/bg_top"
+                android:centerColor="@color/bg"
+                android:endColor="@color/bg_bottom"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- 蓝色 radial 光晕（左上） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.18"
+                android:centerY="0.15"
+                android:gradientRadius="520"
+                android:startColor="#224D8BFF"
+                android:endColor="#00F4F8FF" />
+        </shape>
+    </item>
+    <!-- 紫色 radial 光晕（右下） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.85"
+                android:centerY="0.88"
+                android:gradientRadius="460"
+                android:startColor="#208B7CFF"
+                android:endColor="#00F4F8FF" />
+        </shape>
+    </item>
+</layer-list>

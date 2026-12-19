@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.skyai.assistant'
+    compileSdk 35
+
+    // 统一签名：与《光遇AI助手_v7.0_debug.apk》签名一致（Android Debug 证书），
+    // 保证新版本可直接覆盖安装旧版、保留校准等本地数据。
+    // ⚠ 用户明令：签名是覆盖安装的底层逻辑，绝不能换（换证书老用户数据全丢）。
+    signingConfigs {
+        release {
+            storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.skyai.assistant"
+        minSdk 26
+        targetSdk 34
+        versionCode 712
+        versionName "1.36"
+    }
+
+    buildTypes {
+        release {
+            // v8.19g296cg95（防报毒）：release 变体 —— 去掉 android:debuggable（国产杀软高危评分项），
+            //  R8 混淆（依赖无反射密集库，keep 规则见 proguard-rules.pro）。
+            //  签名仍是 debug.keystore（覆盖安装锁死）。
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+            debuggable false
+            shrinkResources false
+        }
+    }
+
+    // OpenCV / TFLite / ONNX Runtime 都自带 libc++_shared.so → 必须 pickFirst
+    packagingOptions {
+        jniLibs {
+            pickFirsts += ['**/libc++_shared.so']
+        }
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt',
+                         'META-INF/NOTICE', 'META-INF/NOTICE.txt', 'META-INF/INDEX.LIST']
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false // 离线环境跳过 release lint，避免拉取 lint 依赖失败
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// 锁定 Kotlin 运行时版本，保证离线缓存可命中
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-common:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    // 本地中文 OCR（ML Kit，模型内置 APK，离线可用）
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    // TFLite：YOLO 目标检测
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    // ONNX Runtime：bge 句向量（本地语义召回）
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.19.2'
+    // OpenCV：图像预处理
+    implementation 'org.opencv:opencv:4.10.0'
+}

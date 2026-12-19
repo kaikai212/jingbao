@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知小图标：白色蜡烛剪影（Android 通知栏统一用白色） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 火焰 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,3.5 C14,6.8 16,8.8 16,12 a4,4 0 1 1 -8,0 C8,8.8 10,6.8 12,3.5 Z" />
+
+    <!-- 烛芯 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11.4,14.5 h1.2 v2 h-1.2 z" />
+
+    <!-- 烛身 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.2,16.5 h5.6 a1.2,1.2 0 0 1 1.2,1.2 v4.6 a1.2,1.2 0 0 1 -1.2,1.2 h-5.6 a1.2,1.2 0 0 1 -1.2,-1.2 v-4.6 a1.2,1.2 0 0 1 1.2,-1.2 Z" />
+</vector>

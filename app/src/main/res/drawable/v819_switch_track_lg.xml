@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g121 开关滑轨（lg）：开 #3B82F6 / 关 #CBD5E1 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/v819_switch_track_lg_on" android:state_checked="true" />
+    <item android:drawable="@drawable/v819_switch_track_lg_off" />
+</selector>

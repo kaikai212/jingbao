@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g203 对话框背景：纯白大圆角卡
+     ====================================
+     原实现（v8.19g121）想做「白卡 + 外扩 2dp 的 6% 黑柔投影」，写法是：
+         <layer-list>
+           <item android:left="-2dp" .../>   ← 企图靠负 inset 外扩
+           <item> 白卡 24dp 圆角
+         </layer-list>
+     **但 layer-list 的 item inset 不支持负值**（负值一律按 0 处理），于是那层"投影"
+     并不外扩，而是**与白卡完全重叠**；又因为它圆角 26dp > 白卡 24dp，
+     **四个角上白卡盖不满、露出底下那层灰黑** ⇒ 用户实测：
+     「取消登记的二级界面周围有个很夸张的黑边」。
+
+     修法：直接去掉那层假投影，只留纯白圆角卡。
+     若日后要投影，请走 Window 的 elevation / outlineProvider，
+     不要再用 layer-list 负 inset —— 这条路走不通（本项目已踩过一次）。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="24dp" />
+</shape>

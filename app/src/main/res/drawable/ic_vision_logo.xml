@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 视觉模型图标：紫色圆 + 眼睛（透明背景） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 紫色圆 -->
+    <path
+        android:fillColor="#8B7CFF"
+        android:pathData="M24,3 a21,21 0 1,0 0,42 a21,21 0 1,0 0,-42 Z" />
+
+    <!-- 顶部高光 -->
+    <path
+        android:fillColor="#A89AFF"
+        android:fillAlpha="0.55"
+        android:pathData="M24,5 a19,19 0 0,1 18,14 a21,21 0 0,0 -18,-16 a21,21 0 0,0 -18,16 a19,19 0 0,1 18,-14 Z" />
+
+    <!-- 眼睛外轮廓 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,17 C 32,17 35,24 35,24 C 35,24 32,31 24,31 C 16,31 13,24 13,24 C 13,24 16,17 24,17 Z" />
+
+    <!-- 瞳孔 -->
+    <path
+        android:fillColor="#5B4FCC"
+        android:pathData="M24,20 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+
+    <!-- 瞳孔高光 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,18 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z" />
+
+    <!-- 视线扫描线 -->
+    <path
+        android:fillColor="#5B4FCC"
+        android:pathData="M14,38 h20 a2,2 0 0 1 2,2 v0.6 a2,2 0 0 1 -2,2 h-20 a2,2 0 0 1 -2,-2 v-0.6 a2,2 0 0 1 2,-2 Z" />
+</vector>

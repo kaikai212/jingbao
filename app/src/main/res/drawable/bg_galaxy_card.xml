@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 记忆星图：底部详情卡（深色毛玻璃 + 冷光细边） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#EE0A1122" />
+    <corners android:radius="18dp" />
+    <stroke android:width="1dp" android:color="#2E5F9BFF" />
+</shape>

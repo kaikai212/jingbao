@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 转场时被覆盖的下层 Activity 保持不动（避免主页也跟着缩放） -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="360"
+    android:fromAlpha="1.0"
+    android:toAlpha="1.0" />

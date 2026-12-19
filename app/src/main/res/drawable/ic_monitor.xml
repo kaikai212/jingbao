@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 画面预览图标：显示屏 + 小山/太阳缩略图 + 底座 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 显示屏框（圆角矩形） -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,3.5 h16 a2,2 0 0 1 2,2 v9 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 v-9 a2,2 0 0 1 2,-2 z" />
+    <!-- 屏幕内缩略图：太阳 -->
+    <path
+        android:fillColor="#4D8BFF"
+        android:pathData="M8,7.2 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 z" />
+    <!-- 屏幕内缩略图：山峰 -->
+    <path
+        android:fillColor="#4D8BFF"
+        android:pathData="M5.5,14 L9.5,9.2 L12.4,12.2 L14.6,10 L18.5,14 L18.5,14.6 L5.5,14.6 Z" />
+    <!-- 底座：颈 + 底座条 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.2,18.5 h3.6 v1.6 h-3.6 z M7.2,20.6 h9.6 a1,1 0 0 1 0,2 h-9.6 a1,1 0 0 1 0,-2 z" />
+</vector>

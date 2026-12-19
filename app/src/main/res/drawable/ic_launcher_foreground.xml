@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用图标前景：星辉烛火 —— 光遇标志性蜡烛 + 星光点缀（AI 火花） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 烛火光晕 -->
+    <path
+        android:fillColor="#30FFB347"
+        android:pathData="M54,42 m-19,0 a19,19 0 1,0 38,0 a19,19 0 1,0 -38,0 Z" />
+
+    <!-- 外层火焰（橙金泪滴） -->
+    <path
+        android:fillColor="#FFC65C"
+        android:pathData="M54,29 C59,37 64.5,42 64.5,48.5 a10.5,10.5 0 1 1 -21,0 C43.5,42 49,37 54,29 Z" />
+
+    <!-- 内层火焰（暖白） -->
+    <path
+        android:fillColor="#FFF3C4"
+        android:pathData="M54,38 C56.8,42.4 58.6,45 58.6,48.4 a4.6,4.6 0 1 1 -9.2,0 C49.4,45 51.2,42.4 54,38 Z" />
+
+    <!-- 烛芯 -->
+    <path
+        android:fillColor="#3A2E1F"
+        android:pathData="M53,58.5 h2 v5.5 h-2 z" />
+
+    <!-- 烛身（暖白） -->
+    <path
+        android:fillColor="#F2E2C4"
+        android:pathData="M47.5,64 h9 a2.5,2.5 0 0 1 2.5,2.5 v15 a2.5,2.5 0 0 1 -2.5,2.5 h-9 a2.5,2.5 0 0 1 -2.5,-2.5 v-15 a2.5,2.5 0 0 1 2.5,-2.5 Z" />
+
+    <!-- 烛身右缘阴影（立体感） -->
+    <path
+        android:fillColor="#D8C09A"
+        android:pathData="M55,64.5 h3.5 a2,2 0 0 1 2,2 v14.5 a2,2 0 0 1 -2,2 h-3.5 z" />
+
+    <!-- 烛身高光 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.75"
+        android:pathData="M50.2,66 h1.6 v15.5 h-1.6 z" />
+
+    <!-- 蜡滴（左侧垂落） -->
+    <path
+        android:fillColor="#F2E2C4"
+        android:pathData="M45.2,71.5 m-2.6,0 a2.6,3.6 0 1,0 5.2,0 a2.6,3.6 0 1,0 -5.2,0 Z" />
+
+    <!-- 星光：四角星（AI 火花） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,38 l2.6,5.2 -2.6,5.2 -2.6,-5.2 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M73,51 l2.2,4.4 -2.2,4.4 -2.2,-4.4 Z" />
+
+    <!-- 星光：小亮点 -->
+    <path
+        android:fillColor="#FFE9B0"
+        android:pathData="M66,33 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z" />
+
+    <path
+        android:fillColor="#B9C8FF"
+        android:pathData="M40,58 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z" />
+</vector>

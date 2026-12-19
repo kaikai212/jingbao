@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g124 动作图标底（响应牵手）：纯渐变，无边框
+     修 2026-09-14：旧版有 <stroke 1dp> 在浅色渐变上是一道难看的脏框，用户明确要求去掉。
+     对应 Stitch w-8 h-8 rounded-xl bg-gradient-to-br（原 ring-1 ring-inset 描边已移除） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="45"
+        android:startColor="#E0F2FE"
+        android:endColor="#BAE6FD"
+        android:type="linear" />
+    <corners android:radius="12dp" />
+</shape>

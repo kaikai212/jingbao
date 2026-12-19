@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">鲸宝</string>
+    <string name="acc_label">鲸宝 · 屏幕操作</string>
+    <string name="acc_summary">用于在游戏内执行点击与文字输入</string>
+    <string name="acc_desc">开启后，助手可以根据视觉模型的识别结果在《光遇》画面上执行点击、滑动，并把 AI 生成的聊天内容写入游戏输入框。不会采集与上传任何与本功能无关的信息。</string>
+</resources>

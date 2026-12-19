@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 记忆星图：顶部深色渐变遮罩（加厚，保证标题压得住树突） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:endColor="#00000000"
+        android:startColor="#FA03050C"
+        android:centerColor="#C803050C"
+        android:type="linear" />
+</shape>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g126 图标底带真光晕（重做）
+     旧版 bug：用负 inset（android:top="-1dp"）企图把光晕层"外扩"，
+     但 Android layer-list 不支持负 inset（视作 0）→ 两层重合，只在边缘
+     露出硬边半透明色块，完全不是发光。用户判定"发光效果完全不对"。
+     新做法：外层 radial gradient 椭圆（中心半透明 → 边缘全透明，真渐隐），
+     内层图标底用正值 inset 内缩 4dp，让光晕有可见露出宽度。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60%"
+                android:startColor="#4D8B5CF6"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:bottom="4dp" android:left="4dp" android:right="4dp" android:top="4dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="45"
+                android:startColor="#EDE9FE"
+                android:endColor="#DDD6FE"
+                android:type="linear" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>

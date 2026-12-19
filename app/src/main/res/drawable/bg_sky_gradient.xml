@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.18g42：人设页天空渐变背景（极淡蓝→极淡紫，呼应光遇气质） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#EAF3FF"
+        android:endColor="#F2EFFF"
+        android:type="linear" />
+</shape>

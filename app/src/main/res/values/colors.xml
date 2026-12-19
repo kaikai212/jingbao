@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============== 蓝白配色（DeepSeek 风） ============== -->
+    <!-- 背景：近白 + 极淡蓝渐变 -->
+    <color name="bg">#F4F8FF</color>
+    <color name="bg_top">#FFFFFF</color>
+    <color name="bg_bottom">#E9F0FB</color>
+
+    <!-- 卡片：纯白 + 淡蓝描边 + 柔和阴影 -->
+    <color name="card">#FFFFFF</color>
+    <color name="card_line">#1A4D8BFF</color>
+
+    <!-- 主色：DeepSeek 蓝 -->
+    <color name="primary">#4D8BFF</color>
+    <color name="primary_end">#6FA8FF</color>
+    <color name="primary_dark">#3567D8</color>
+
+    <!-- 强调：星辉紫 -->
+    <color name="violet">#8B7CFF</color>
+    <color name="violet_end">#B9A8FF</color>
+
+    <!-- 品牌：光遇金（点缀） -->
+    <color name="accent">#FFB347</color>
+
+    <!-- 语义 -->
+    <color name="ok">#16C172</color>
+    <color name="ok_bg">#E6F8EF</color>
+    <color name="bad">#FF5A6B</color>
+    <color name="bad_bg">#FFEDEF</color>
+    <color name="warn">#FFB347</color>
+    <color name="warn_bg">#FFF4E0</color>
+
+    <!-- 文字 -->
+    <color name="text">#1A2540</color>
+    <color name="text_dim">#6B7A99</color>
+    <color name="text_faint">#A4B0C7</color>
+
+    <!-- 表面 -->
+    <color name="surface">#F0F6FF</color>
+    <color name="surface_strong">#E2ECFB</color>
+
+    <!-- 通知模式提醒（透明背景白色蜡烛） -->
+    <color name="ic_launcher_background">#4D8BFF</color>
+</resources>

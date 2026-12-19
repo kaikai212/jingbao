@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 蓝色圆底图标（渐变提亮——保证白色图标在深色端也清晰） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="135"
+        android:startColor="#5C96FF"
+        android:endColor="#4A7EE8"
+        android:type="linear" />
+</shape>

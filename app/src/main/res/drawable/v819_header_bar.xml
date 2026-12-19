@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 顶部栏：对应 Stitch header（bg-white/75 + 下边框 #BFDBFE/40 + 淡蓝投影）
+     Android 无 backdrop-blur，改为 96% 白 + 淡蓝底描边近似 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0A93C5FD" />
+        </shape>
+    </item>
+    <item android:top="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F5FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

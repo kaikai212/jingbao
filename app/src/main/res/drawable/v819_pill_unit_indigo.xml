@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 单位胶囊（靛）：与蓝色胶囊交替，避免 4 张卡全同色 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#E0E7FF" />
+    <corners android:radius="999dp" />
+</shape>

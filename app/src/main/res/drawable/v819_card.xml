@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 主卡片：对应 Stitch .cute-card
+     background rgba(255,255,255,0.94) / border-radius 1.5rem(24dp)
+     box-shadow 0 8px 24px -4px rgba(77,139,255,0.08) → 用 2dp 偏移淡蓝垫层近似
+     border 1px rgba(255,255,255,0.95) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="-2dp" android:left="-1dp" android:right="-1dp" android:top="-1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#144D8BFF" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F0FFFFFF" />
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="#F2FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

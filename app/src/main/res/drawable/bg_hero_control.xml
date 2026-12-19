@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 人设页头部渐变蓝卡 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:startColor="#5C96FF"
+        android:endColor="#3D6ED8"
+        android:type="linear" />
+    <corners android:radius="20dp" />
+</shape>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.18g43：卡片头渐变竖条（蓝→紫），替代生硬的图标 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="2dp" />
+    <gradient
+        android:angle="0"
+        android:startColor="#4D8BFF"
+        android:endColor="#8B7CFF"
+        android:type="linear" />
+</shape>

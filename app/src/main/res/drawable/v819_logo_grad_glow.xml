@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g126 顶部 logo 带发光（重做）
+     旧版 bug：用负 inset（android:top="-2dp"）企图让光晕"外扩"，
+     Android layer-list 不支持负 inset → 两层重合，只在边缘露硬边色块。
+     新做法：外层 radial gradient 椭圆（中心半透明 → 边缘全透明），内层正值内缩 3dp。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60%"
+                android:startColor="#4D96A5FA"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="45"
+                android:startColor="#EDE9FE"
+                android:endColor="#60A5FA"
+                android:type="linear" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</layer-list>

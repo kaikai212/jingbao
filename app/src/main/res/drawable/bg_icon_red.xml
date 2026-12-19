@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 红色圆底图标（带渐变） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="135"
+        android:startColor="#FF5A6B"
+        android:endColor="#D8404F"
+        android:type="linear" />
+</shape>

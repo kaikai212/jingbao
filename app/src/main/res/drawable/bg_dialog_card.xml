@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.18g28：更新弹窗背景（纯白圆角卡，dialog 透明窗口后由本背景兜底） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/white" />
+    <corners android:radius="24dp" />
+</shape>

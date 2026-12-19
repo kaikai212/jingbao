@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 复制按钮：对应 Stitch bg-[#DBEAFE] border-[#BFDBFE]/60 rounded-full -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#DBEAFE" />
+    <corners android:radius="999dp" />
+    <stroke android:width="1dp" android:color="#99BFDBFE" />
+</shape>

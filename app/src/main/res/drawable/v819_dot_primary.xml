@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 区块圆点（行为执行）：Stitch bg-primary #5846c8 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#5846C8" />
+    <size android:width="10dp" android:height="10dp" />
+</shape>

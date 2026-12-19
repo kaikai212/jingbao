@@ -1,35 +1,64 @@
-# Gradle files
+# ---- Android / Gradle ----
+*.iml
 .gradle/
-build/
-.kotlin/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
 .externalNativeBuild/
 .cxx/
-*.aab
 *.apk
-output-metadata.json
+*.aab
+*.ap_
+*.dex
+*.class
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
-*.jks
+# ---- 签名与密钥 ----
 *.keystore
+*.jks
+keystore.properties
+*.p12
+*.pem
+.env
+.env.*
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# ---- 本地产物 / 日志 ----
+*.log
+*.log.*
+*.part
+*.tmp
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
 
-# Android Profiling
-*.hprof
+# ---- 数据集与个人数据（切勿提交）----
+skyai_dataset/
+skyai_train/
+skyai_exam*/
+sky_maps_cls*/
+sky_demo/
+sky_apk/
+_shots/
+tmp*/
+*.jsonl
+agent_*.json
+agent_*.txt
+agent_*.jsonl
+*.onnx.bak*
+*.bak
+*.bak_*
+_backup_*
+*_backup_*
+_prefs_pull.xml
+
+# ---- 训练临时产物 ----
+runs/
+weights/
+*.pt
+*.tflite
+!app/src/main/assets/yolo/screen_cls.tflite

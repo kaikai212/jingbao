@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g121 开关旋钮（sm）：16dp 白圆 + 描边 + 投影
+     原来纯白无描边，贴在浅色轨道上"头"会消失在白卡里 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="-1dp" android:left="0dp" android:right="0dp" android:top="1dp">
+        <shape android:shape="oval">
+            <solid android:color="#1A000000" />
+            <size android:width="16dp" android:height="16dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+            <stroke android:width="1dp" android:color="#C3CEDD" />
+            <size android:width="16dp" android:height="16dp" />
+        </shape>
+    </item>
+</layer-list>

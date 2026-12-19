@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g124 主动落座：向下箭头 + 地面线（语义化，形态已验证清晰） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10.6 3h2.8v8.2h-2.8z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12 15.2 7.2 9.6h9.6z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M3.4 17.6h17.2c.6 0 1 .4 1 1s-.4 1-1 1H3.4c-.6 0-1-.4-1-1s.4-1 1-1z" />
+</vector>

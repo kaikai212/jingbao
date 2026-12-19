@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 悬浮球：干净蓝紫渐变球体 + 亚透明内缘（无外发光/无超出边界的图层，不会被裁切） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="135"
+        android:startColor="#6FA8FF"
+        android:centerColor="#4D8BFF"
+        android:endColor="#3567D8"
+        android:type="linear" />
+    <stroke
+        android:width="1dp"
+        android:color="#59FFFFFF" />
+</shape>

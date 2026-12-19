@@ -1,0 +1,1407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  v8.19 人设页（tabControl）视觉重排 —— 第二版：按 Stitch 稿 100% 复刻样式
+  ================================================================
+  设计来源：Stitch「Ethereal Celestial Glass」人设页稿（screen.png / code.html）
+  结构模型：设计稿是「每项一张独立白卡 + gap 间距」，不是「一张大卡包所有内容」。
+            本版按前者重排：全部为平级兄弟卡，间距 10dp，页面左右 padding 16dp。
+
+  【铁律 1】以下 16 个 id 一个都不许改名，它们是 MainActivity 唯一接口：
+    bindBehaviorSection(): etPersona / swChat / etInterval / etMaxChars / etCooldown / etProactive
+    bindSkillSection()   : swSkillExec / swSkillMap / swSkillFollow / swSkillTest
+                           swExecLight / swExecSit / swExecHold / swExecHug
+                           swExecPiggyback / swExecCarry
+  另 btnPersona 卡片点击也在 MainActivity（safeView 局部 scope，与 activity_skill 同名不冲突）
+
+  【铁律 2】文案按真实情况写，Stitch 占位文案一律不照抄：
+    - 参数默认值以 Config.kt 为准：intervalMs=1000（不是 Stitch 写的 6000）、maxReply=30、
+      cooldown=8s、proactive=60s
+    - 人设提示词默认值不写死（运行时由 etPersona.setText(Config.persona) 回填）
+    - 伴侣档案计数用 v819_tvPersonaCount，运行时取 PersonaMemory.list().size 真实值
+    - 不显示模型名胶囊（模型在「我的」页配，此处不写死 R1）
+
+  【铁律 3】新控件一律 v819_ 前缀，不与现有 id 撞名
+
+  【铁律 4】只改本文件。view_tabbar.xml（底部 4 大按键）、view_tab_home.xml、
+            view_tab_perms.xml、view_tab_profile.xml、activity_skill.xml 一律不动。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sky_gradient"
+    android:orientation="vertical">
+
+    <!-- ================= 滚动内容区 =================
+         v8.19g122：**删掉原 56dp 顶部标题栏**（用户要求）——
+         「人设设定」四个字 + logo 条固定在屏幕最上方属于冗余信息，
+         底部 TabBar 已经标明"人设"页。腾出的高度还给内容。
+         「重置」按钮移到「对话设定」标题行右侧，与模型胶囊同排。 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="104dp">
+
+            <!-- ============ 区块标题行：对话设定 ============
+                 v8.19g122 重排（用户要求）：① 去掉右侧 auto_stories 图标（多余装饰）
+                 ② 右侧改为「模型胶囊 + 重置按钮」同排，承接原顶部栏的重置入口 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="0dp">
+
+                <View
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/v819_dot_cobalt_glow" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:letterSpacing="-0.01"
+                    android:text="对话设定"
+                    android:textColor="#1A2540"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- 模型胶囊：显示当前生效的供应商+模型，运行时由 MainActivity 填 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:background="@drawable/v819_pill_model"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="10dp">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="模型"
+                        android:src="@drawable/ic_v819_psychology"
+                        android:tint="#5846C8" />
+
+                    <TextView
+                        android:id="@+id/v819_tvModel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:maxWidth="150dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="--"
+                        android:textColor="#0057C2"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 重置按钮：绑 v819_btnResetPersona（v8.19g122 从原顶部栏移来此排） -->
+                <LinearLayout
+                    android:id="@+id/v819_btnResetPersona"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/v819_pill_reset"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="11dp">
+
+                    <ImageView
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:contentDescription="重置"
+                        android:src="@drawable/ic_v819_restart"
+                        android:tint="#2563EB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="重置"
+                        android:textColor="#2563EB"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ 卡1：AI 人设提示词 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/v819_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- 标题行：edit_note 图标 + 「AI 人设提示词」 + 右侧「复制」 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="提示词"
+                        android:src="@drawable/ic_v819_edit_note"
+                        android:tint="#2563EB" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:layout_weight="1"
+                        android:text="AI 人设提示词（可自行修改）"
+                        android:textColor="#162646"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/v819_btnCopyPersona"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:background="@drawable/v819_chip_copy"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="10dp">
+
+                        <ImageView
+                            android:layout_width="13dp"
+                            android:layout_height="13dp"
+                            android:contentDescription="复制"
+                            android:src="@drawable/ic_v819_copy"
+                            android:tint="#2563EB" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="复制"
+                            android:textColor="#2563EB"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 提示词输入框：淡蓝底 + 16dp 圆角
+                     v8.19g121：**高度固定** —— 原来用 minHeight=400dp，用户默认提示词 4800 字
+                     会把框撑到十几屏长（截图实证），页面严重失衡。改为固定 240dp + 内部滚动，
+                     看长文在框内滑，页面结构稳定。-->
+                <!-- v8.19g199：换成 FlingEditText —— 多行 EditText 原生滚动不带惯性（松手即停），
+                     用户要求像浏览器那样"甩一下还能继续滑"。自定义 View 里用 VelocityTracker
+                     + OverScroller 补上 fling；内容未超出可视高度时仍走原生逻辑。 -->
+                <com.skyai.assistant.ui.FlingEditText
+                    android:id="@+id/etPersona"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/v819_textarea_box"
+                    android:gravity="top|start"
+                    android:hint="描述你希望它是什么性格、说话什么调调……"
+                    android:inputType="textMultiLine"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="14dp"
+                    android:scrollbars="vertical"
+                    android:textColor="#2A3B5C"
+                    android:textColorHint="#94A3B8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ============ 卡2：我的名字 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/v819_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/v819_ic_mid_name_glow"
+                    android:contentDescription="我的名字"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_v819_badge"
+                    android:tint="#2563EB" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="我的名字"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="AI的名字"
+                        android:textColor="#6B7A99"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/v819_etOwnName"
+                    android:layout_width="130dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/v819_name_field"
+                    android:gravity="center"
+                    android:hint="未设置"
+                    android:inputType="text"
+                    android:maxLength="16"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:textColor="#1A2540"
+                    android:textColorHint="#94A3B8"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- ============ 卡3：自动聊天 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/v819_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/v819_ic_big_blue_violet_glow"
+                    android:contentDescription="自动聊天"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_v819_meeting_room"
+                    android:tint="#FFFFFF" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="自动聊天"
+                        android:textColor="#162646"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="当有人说话时，就智能的回复"
+                        android:textColor="#6B7A99"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swChat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:switchMinWidth="48dp"
+                    android:thumb="@drawable/v819_switch_thumb_lg"
+                    android:track="@drawable/v819_switch_track_lg" />
+            </LinearLayout>
+
+            <!-- ============ 4 个巡检参数：2×2 网格 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- 巡检间隔 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card_xs"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="最长巡检间隔"
+                            android:textColor="#6B7A99"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="3dp"
+                            android:contentDescription="可编辑"
+                            android:src="@drawable/ic_v819_edit"
+                            android:tint="#94A3B8" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/v819_param_field"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/etInterval"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:inputType="number"
+                            android:letterSpacing="-0.03"
+                            android:padding="0dp"
+                            android:text="1000"
+                            android:textColor="#162646"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/v819_pill_unit_blue"
+                            android:paddingStart="5dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="1dp"
+                            android:text="ms"
+                            android:textColor="#2563EB"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 最大回复 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card_xs"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="最大回复"
+                            android:textColor="#6B7A99"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="3dp"
+                            android:contentDescription="可编辑"
+                            android:src="@drawable/ic_v819_edit"
+                            android:tint="#94A3B8" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/v819_param_field"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/etMaxChars"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:inputType="number"
+                            android:letterSpacing="-0.03"
+                            android:padding="0dp"
+                            android:text="30"
+                            android:textColor="#162646"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/v819_pill_unit_indigo"
+                            android:paddingStart="5dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="1dp"
+                            android:text="字"
+                            android:textColor="#6366F1"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- 发言冷却 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card_xs"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="发言速度"
+                            android:textColor="#6B7A99"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="3dp"
+                            android:contentDescription="可编辑"
+                            android:src="@drawable/ic_v819_edit"
+                            android:tint="#94A3B8" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/v819_param_field"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/etCooldown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:inputType="numberDecimal"
+                            android:letterSpacing="-0.03"
+                            android:padding="0dp"
+                            android:text="0.3"
+                            android:textColor="#162646"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/v819_pill_unit_blue"
+                            android:paddingStart="5dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="1dp"
+                            android:text="秒"
+                            android:textColor="#2563EB"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 空闲搭话 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card_xs"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="空闲搭话"
+                            android:textColor="#6B7A99"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="3dp"
+                            android:contentDescription="可编辑"
+                            android:src="@drawable/ic_v819_edit"
+                            android:tint="#94A3B8" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/v819_param_field"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="6dp">
+
+                        <EditText
+                            android:id="@+id/etProactive"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:inputType="number"
+                            android:letterSpacing="-0.03"
+                            android:padding="0dp"
+                            android:text="60"
+                            android:textColor="#162646"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/v819_pill_unit_indigo"
+                            android:paddingStart="5dp"
+                            android:paddingTop="1dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="1dp"
+                            android:text="秒"
+                            android:textColor="#6366F1"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ 区块标题行：行为执行（上方留 6dp 间隔，对应 Stitch pt-1） ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/v819_dot_primary_glow" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:letterSpacing="-0.01"
+                    android:text="行为执行"
+                    android:textColor="#1A2540"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="行为执行"
+                    android:src="@drawable/ic_v819_flight"
+                    android:tint="#2563EB" />
+            </LinearLayout>
+
+            <!-- ============ 卡4：行为执行总开关 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/v819_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/v819_ic_big_blue_purple_glow"
+                    android:contentDescription="行为执行"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_v819_play"
+                    android:tint="#FFFFFF" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="行为执行总开关"
+                        android:textColor="#162646"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="关掉后下面 6 项一律不点"
+                        android:textColor="#6B7A99"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swSkillExec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_lg"
+                    android:track="@drawable/v819_switch_track_lg" />
+            </LinearLayout>
+
+            <!-- ============ 6 个动作开关：2×3 网格 ============
+                 命名保留第一版「响应式」措辞（去外挂感、工整 4 字）：
+                 这类动作本质是「对方/场景元素发起 → 己方响应点击」，不是主动技能 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- 主动点火 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_amber"
+                        android:contentDescription="主动点火"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_fire"
+                        android:tint="#D97706" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="主动点火"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+
+                <!-- 主动落座 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_sky"
+                        android:contentDescription="主动落座"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_chair"
+                        android:tint="#0284C7" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="主动落座"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecSit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- 响应牵手 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_violet"
+                        android:contentDescription="响应牵手"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_hand"
+                        android:tint="#7C3AED" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="响应牵手"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecHold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+
+                <!-- 响应拥抱 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_blue"
+                        android:contentDescription="响应拥抱"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_hug"
+                        android:tint="#2563EB" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="响应拥抱"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecHug"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <!-- 响应背人 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_indigo"
+                        android:contentDescription="响应背人"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_piggyback"
+                        android:tint="#4F46E5" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="响应背人"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecPiggyback"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+
+                <!-- 响应抱人 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/v819_ic_pink"
+                        android:contentDescription="响应抱人"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_v819_heart"
+                        android:tint="#EC4899" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="响应抱人"
+                        android:textColor="#162646"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExecCarry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    android:thumb="@drawable/v819_switch_thumb_md"
+                    android:track="@drawable/v819_switch_track_md" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ 3 个高级开关：三等分竖排小卡 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="地图判断"
+                        android:textColor="#1A2540"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swSkillMap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:thumb="@drawable/v819_switch_thumb_sm"
+                        android:track="@drawable/v819_switch_track_sm" />
+
+                    <!-- v8.19g124：单行不换行（用户反馈 10sp 会折行）→ 9sp + autoSize 兜底 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:autoSizeMaxTextSize="9sp"
+                        android:autoSizeMinTextSize="7sp"
+                        android:autoSizeStepGranularity="0.5sp"
+                        android:autoSizeTextType="uniform"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="认得出自己在哪张图"
+                        android:textColor="#8494AE"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="智能操控"
+                        android:textColor="#1A2540"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swSkillFollow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:thumb="@drawable/v819_switch_thumb_sm"
+                        android:track="@drawable/v819_switch_track_sm" />
+
+                    <!-- v1.38（用户 12-06）：改名「智能操控」——不再是"听到跟我来就跟过去"
+                         那种死规则，而是交给当前所选 AI 做选择题（不动/跟过去/暂停）。
+                         单行不换行：卡片内宽有限，靠 autoSize 保证始终一行。 -->
+                    <TextView
+                        android:id="@+id/tvSkillFollowSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:autoSizeMaxTextSize="9sp"
+                        android:autoSizeMinTextSize="7sp"
+                        android:autoSizeStepGranularity="0.5sp"
+                        android:autoSizeTextType="uniform"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="AI 自己判断该不该动"
+                        android:textColor="#8494AE"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="行为测验"
+                        android:textColor="#1A2540"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swSkillTest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:thumb="@drawable/v819_switch_thumb_sm"
+                        android:track="@drawable/v819_switch_track_sm" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:autoSizeMaxTextSize="9sp"
+                        android:autoSizeMinTextSize="7sp"
+                        android:autoSizeStepGranularity="0.5sp"
+                        android:autoSizeTextType="uniform"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="在画面上预览预测"
+                        android:textColor="#8494AE"
+                        android:textSize="9sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- v8.19g243：情绪波动 + 视觉理解（按截图：两张卡并排一行；卡内 图标+标题·开关同行+小字在下）-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/v819_ic_big_blue_purple_glow"
+                        android:contentDescription="情绪波动"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_v819_mood_wave"
+                        android:tint="#FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:autoSizeMaxTextSize="14sp"
+                                android:autoSizeMinTextSize="11sp"
+                                android:autoSizeStepGranularity="0.5sp"
+                                android:autoSizeTextType="uniform"
+                                android:singleLine="true"
+                                android:text="情绪波动"
+                                android:textColor="#162646"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/v819_swMood"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:thumb="@drawable/v819_switch_thumb_sm"
+                                android:track="@drawable/v819_switch_track_sm" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:autoSizeMaxTextSize="12sp"
+                            android:autoSizeMinTextSize="9sp"
+                            android:autoSizeStepGranularity="0.5sp"
+                            android:autoSizeTextType="uniform"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="说话语气跟着心情变"
+                            android:textColor="#8494AE"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/v819_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/v819_ic_big_blue_violet_glow"
+                        android:contentDescription="视觉理解"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_v819_psychology"
+                        android:tint="#FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:autoSizeMaxTextSize="14sp"
+                                android:autoSizeMinTextSize="11sp"
+                                android:autoSizeStepGranularity="0.5sp"
+                                android:autoSizeTextType="uniform"
+                                android:singleLine="true"
+                                android:text="视觉理解"
+                                android:textColor="#162646"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/v819_swVision"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:thumb="@drawable/v819_switch_thumb_sm"
+                                android:track="@drawable/v819_switch_track_sm" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/v819_tvVisionSub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:autoSizeMaxTextSize="12sp"
+                            android:autoSizeMinTextSize="9sp"
+                            android:autoSizeStepGranularity="0.5sp"
+                            android:autoSizeTextType="uniform"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:text="验证中…"
+                            android:textColor="#8494AE"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ 卡5：人像记忆（伴侣档案入口，绑 btnPersona） ============ -->
+            <LinearLayout
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:id="@+id/btnPersona"
+                android:background="@drawable/v819_card"
+                android:padding="16dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <!-- 图标 + 右下角在线小绿点 -->
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp">
+
+                    <ImageView
+                        android:background="@drawable/v819_ic_big_memory_glow"
+                        android:padding="11dp"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:src="@drawable/ic_v819_people"
+                        android:tint="#2563EB"
+                        android:contentDescription="人像记忆" />
+
+                    <View
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/v819_dot_online"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp">
+
+                    <LinearLayout
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#162646"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="人像记忆" />
+
+                        <TextView
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:textColor="#2563EB"
+                            android:background="@drawable/v819_chip_copy"
+                            android:paddingTop="1dp"
+                            android:paddingBottom="1dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="好友档案"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="6dp"
+                            android:layout_marginStart="7dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="#6B7A99"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="识别谁是谁 · 好感度与互动记录" />
+                </LinearLayout>
+
+                <!-- 真实计数，运行时由 MainActivity 填 PersonaMemory.list().size -->
+                <TextView
+                    android:id="@+id/v819_tvPersonaCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/v819_chip_copy"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="暂无"
+                    android:textColor="#2563EB"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="›"
+                    android:textColor="#2563EB"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

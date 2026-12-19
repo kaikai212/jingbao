@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.18g17：模型下拉（Spinner 展开态）条目，白底深字匹配鲸宝蓝白主题 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_spinner_item"
+    android:gravity="center_vertical"
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp"
+    android:singleLine="true"
+    android:ellipsize="end"
+    android:textColor="@color/text"
+    android:textSize="13sp" />

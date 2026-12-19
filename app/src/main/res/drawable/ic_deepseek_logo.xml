@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DeepSeek 官方风格对话模型图标：蓝色圆 + 白色鲸鱼剪影（透明背景） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 蓝色圆形底 -->
+    <path
+        android:fillColor="#4D8BFF"
+        android:pathData="M24,3 a21,21 0 1,0 0,42 a21,21 0 1,0 0,-42 Z" />
+
+    <!-- 顶部高光 -->
+    <path
+        android:fillColor="#6FA8FF"
+        android:fillAlpha="0.6"
+        android:pathData="M24,5 a19,19 0 0,1 18,14 a21,21 0 0,0 -18,-16 a21,21 0 0,0 -18,16 a19,19 0 0,1 18,-14 Z" />
+
+    <!-- 内圈白色细描边（轮廓更清晰） -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M24,5.5 a18.5,18.5 0 1,0 0,37 a18.5,18.5 0 1,0 0,-37 Z" />
+
+    <!-- 鲸鱼组：略微放大，图标里更明显 -->
+    <group
+        android:scaleX="1.18"
+        android:scaleY="1.18"
+        android:pivotX="24"
+        android:pivotY="24">
+
+        <!-- 鲸鱼主体 -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,15 C 33,15 35,17 35,20 C 35,22 34,23 32,24 L 35,28 C 33,28 31,27 30,25 L 22,25 C 18,25 15,28 12,28 C 13,25 16,21 21,19 L 27,15 C 28,14 29,15 30,15 Z" />
+
+        <!-- 鲸鱼眼睛 -->
+        <path
+            android:fillColor="#4D8BFF"
+            android:pathData="M28,20 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 Z" />
+
+        <!-- 喷水泡 -->
+        <path
+            android:fillColor="#B9D2FF"
+            android:pathData="M14,16 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 Z" />
+        <path
+            android:fillColor="#B9D2FF"
+            android:pathData="M17,13 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 Z" />
+    </group>
+</vector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用图标背景：深空渐变 + 蓝紫双光晕（星辉烛火） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 深空底色 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#223356"
+                android:centerColor="#101A33"
+                android:endColor="#0A0F1C"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- 蓝紫光晕（左上） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.38"
+                android:centerY="0.32"
+                android:gradientRadius="0.72"
+                android:startColor="#5C4F8EFF"
+                android:endColor="#000A0F1C" />
+        </shape>
+    </item>
+    <!-- 金色光晕（右下，呼应烛火） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.68"
+                android:centerY="0.78"
+                android:gradientRadius="0.6"
+                android:startColor="#3CFFB347"
+                android:endColor="#000A0F1C" />
+        </shape>
+    </item>
+</layer-list>

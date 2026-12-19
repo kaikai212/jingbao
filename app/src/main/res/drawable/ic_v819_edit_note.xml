@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 人设页图标：AI 人设提示词 edit_note（笔记+笔） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M3 10h11v2H3v-2zm0-4h11v2H3V6zm0 8h7v2H3v-2z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M19.01 13.5l-1.01 1.01L14.5 11l1.01-1.01c.22-.22.58-.22.8 0l2.7 2.7c.22.22.22.59 0 .81zM13.5 12l4.5 4.5-5 5H12v-1l1.5-1.5v-2.5L13.5 12z" />
+</vector>

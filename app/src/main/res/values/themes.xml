@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SkyAI" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+
+    <!-- v8.19：白色系确认对话框（鲸宝风格：白底圆角卡片 + DeepSeek 蓝按钮 + 深色正文）。
+         原因：AppCompat 基类是深色，AlertDialog 直接弹出来是黑底，与全 App 白色系不符。 -->
+    <style name="Theme.SkyAI.Dialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_card</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/SkyAI.DialogBtn.Primary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/SkyAI.DialogBtn.Ghost</item>
+    </style>
+
+    <!-- v8.19g205：**无阴影确认框主题**。
+         用户实测：白卡四周有一圈"很夸张的黑边"。查了三轮才定位 ——
+         根因是 AlertDialog 的**浮动窗口自带 elevation 阴影**，ColorOS 渲染极重：
+         像素实测约 28px 宽、最深 RGB(25,25,25) 的渐变 ⇒ 看着就是黑边。
+         修法：关掉浮动窗口 + 显式 windowElevation=0。
+         ⚠️ 内容布局自身已带 24dp 圆角白卡（v819_dialog_bg），
+         所以 windowBackground 必须透明 —— 不能像 Theme.SkyAI.Dialog 那样用 bg_card，
+         否则卡片外面又套一层，反而更花。 -->
+    <style name="Theme.SkyAI.DialogFlat" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="SkyAI.DialogBtn.Primary" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SkyAI.DialogBtn.Ghost" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/text_dim</item>
+    </style>
+</resources>

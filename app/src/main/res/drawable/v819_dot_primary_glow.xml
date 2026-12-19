@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19g126 区块圆点带光晕：行为执行（紫罗兰 #5846C8）
+     用户要求（2026-09-14）：实心部分要大，光晕只是外面薄薄一圈。
+     做法：radial gradient 中心半透明 → 边缘全透明，实心圆内缩 4dp。
+     配合布局 View 尺寸 22dp → 实心 14dp + 光晕外扩 4dp（光晕仅实心的 ~30%） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50%"
+                android:startColor="#805846C8"
+                android:endColor="#005846C8" />
+        </shape>
+    </item>
+    <item android:bottom="4dp" android:left="4dp" android:right="4dp" android:top="4dp">
+        <shape android:shape="oval">
+            <solid android:color="#5846C8" />
+        </shape>
+    </item>
+</layer-list>

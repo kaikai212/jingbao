@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 参数卡片：对应 Stitch .cute-card-param
+     linear-gradient(145deg, rgba(255,255,255,0.96), rgba(240,247,255,0.85))
+     border 1px rgba(220,235,255,0.7) / radius 1.25rem(20dp) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="-2dp" android:left="-1dp" android:right="-1dp" android:top="-1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0F4D8BFF" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FBFDFF" />
+            <corners android:radius="20dp" />
+            <stroke android:width="1dp" android:color="#B3DCEBFF" />
+        </shape>
+    </item>
+    <item android:bottom="2dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#F5F0F7FF"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</layer-list>

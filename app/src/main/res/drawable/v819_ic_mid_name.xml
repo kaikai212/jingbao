@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v8.19 中图标底（我的名字）：对应 Stitch w-9 h-9 rounded-xl from-[#DBEAFE] to-[#EDE9FE] -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="45"
+        android:startColor="#EDE9FE"
+        android:endColor="#DBEAFE"
+        android:type="linear" />
+    <corners android:radius="12dp" />
+    <stroke android:width="1dp" android:color="#CCFFFFFF" />
+</shape>

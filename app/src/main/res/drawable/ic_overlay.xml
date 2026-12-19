@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 悬浮窗图标：圆形 + 中心点 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#16C172"
+        android:fillAlpha="0.3"
+        android:pathData="M12,2 a10,10 0 1,0 0,20 a10,10 0 1,0 0,-20 Z" />
+    <path
+        android:fillColor="#16C172"
+        android:pathData="M12,3 a9,9 0 0,1 9,9 a9,9 0 0,1 -9,9 a9,9 0 0,1 -9,-9 a9,9 0 0,1 9,-9 Z M12,4 a8,8 0 0,0 -8,8 a8,8 0 0,0 8,8 a8,8 0 0,0 8,-8 a8,8 0 0,0 -8,-8 Z" />
+    <path
+        android:fillColor="#16C172"
+        android:pathData="M12,9 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z" />
+    <path
+        android:fillColor="#16C172"
+        android:pathData="M12,13 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
+</vector>

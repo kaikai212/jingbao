@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 记忆星图退出转场：淡出（返回主页时不硬切） -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="220"
+    android:fromAlpha="1.0"
+    android:toAlpha="0.0" />
