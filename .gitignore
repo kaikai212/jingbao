@@ -60,5 +60,6 @@ _prefs_pull.xml
 runs/
 weights/
 *.pt
+!ml/sky_yolo.pt
 *.tflite
 !app/src/main/assets/yolo/screen_cls.tflite

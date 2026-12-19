@@ -126,7 +126,8 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 | 文件 | 任务 | 输入/输出 | 类别 |
 |---|---|---|---|
-| `assets/yolo/sky_yolo.onnx` | YOLO11n 目标检测 | `[1,3,640,640]` → `[1,50,8400]` | 46 类（`labels.txt`） |
+| `assets/yolo/sky_yolo.onnx` | YOLO11n 目标检测（App 直接用） | `[1,3,640,640]` → `[1,50,8400]` | 46 类（`labels.txt`） |
+| `ml/sky_yolo.pt` | 上面模型的 PyTorch 原始权重（供继续微调/重导出，5.5MB） | — | 同上 46 类 |
 | `assets/yolo/map_cls.onnx` | 地图分类（ResNet-style） | `[1,3,320,320]` → 36 | 36 个地点（`map_cls_labels.txt`） |
 | `assets/yolo/screen_cls.tflite` | 屏幕状态四分类 | 224×224 | game / chat / menu / black |
 | `assets/ppocr_*.onnx` | PP-OCRv4 检测+识别 | 图像 → 文本 | 场景文字（触发/辅助，不进回复链） |
@@ -137,10 +138,14 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ```bash
 pip install ultralytics onnxruntime opencv-python numpy pillow
 # 1) 标注：pc/label_gui.py 或 pc/训练面板
-# 2) 训练 YOLO：
+# 2) 训练 YOLO11n（脚本会自动划分 train/val、按需微调并把 best.pt 部署到 ml/ 与 pc/）：
 python ml/train_yolo.py --data /path/to/your_dataset --epochs 100 --ver 11
-# 3) 导出 ONNX（App 使用 opset 12, imgsz=640, dynamic=False）：
-python ml/train_yolo.py ... --export  # 或见脚本内 export 部分
+# 3) 把训练出的 best.pt 导出成 App 用的 ONNX（opset=12, imgsz=640, dynamic=False）：
+python - <<'PY'
+from ultralytics import YOLO
+YOLO("ml/sky_yolo.pt").export(format="onnx", imgsz=640, opset=12, dynamic=False, simplify=False, half=False, int8=False, batch=1)
+PY
+# 把导出文件改名为 app/src/main/assets/yolo/sky_yolo.onnx，并同步 labels.txt
 ```
 
 > 训练数据请自行采集并清洗（建议只截取游戏画面，避免包含昵称/聊天等个人信息）；不要把数据集提交到公开仓库。
@@ -153,7 +158,8 @@ python ml/train_yolo.py ... --export  # 或见脚本内 export 部分
 - `train_panel.py`：训练面板（一键训练 YOLO11n / YOLO26n、过拟合自动停、考卷评测/人工审核标注、检测可视化）
 - `detect.py` / `frame_picker.py` / `extract_frames.py` / `screenshot_calib` 等辅助工具
 
-依赖：Python 3.10+、`opencv-python numpy pillow`，部分训练/推理功能需要 `ultralytics` 与 `onnxruntime`（Tkinter 为 Python 自带）。
+依赖：Python 3.9+；通用依赖见根目录 `requirements.txt`（`pip install -r requirements.txt`）。标注器基础功能只需 `opencv-python numpy pillow`，训练/推理需要 `ultralytics`、`onnxruntime`、`torch`（Tkinter 为 Python 自带）。
+> 部分 `ml/` 脚本是开发期的参考/实验脚本，里面的默认路径写成 `<workspace>…` 占位符，用前请把路径改成你自己的目录或传参（主训练入口 `ml/train_yolo.py` 已用相对仓库路径）。
 
 ### `ml/` 训练与评测脚本
 

@@ -1,0 +1,8 @@
+# 鲸宝 PC/ML 工具链常用依赖（按需安装；Python 3.9+）
+# 标注器最小依赖：opencv-python numpy pillow
+ultralytics>=8.3
+onnxruntime>=1.18
+torch>=2.1
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0

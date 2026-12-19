@@ -349,9 +349,10 @@ def main():
                 ML_ROOT.parent / "pc" / "sky_yolo26.pt",
             )
         else:
+            _repo = Path(__file__).resolve().parent.parent
             dsts = (
-                Path(r"<repo>//pc//sky_yolo.pt"),
-                Path(r"<repo>//ml//sky_yolo.pt"),
+                _repo / "pc" / "sky_yolo.pt",
+                _repo / "ml" / "sky_yolo.pt",
             )
         for dst in dsts:
             try:
