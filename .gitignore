@@ -38,6 +38,7 @@ venv/
 
 # ---- 数据集与个人数据（切勿提交）----
 skyai_dataset/
+/dataset/
 skyai_train/
 skyai_exam*/
 sky_maps_cls*/

@@ -23,10 +23,14 @@ python label.py --data C:/skyai_dataset
 操作：左侧大图，左键拖拽画框 → 右键删框 → 点框拖动/改大小 → 右侧分类按钮选类别 → 上一张/下一张自动保存。
 标注写入 `labels/xxx.txt`（YOLO 框格式：class cx cy w h，归一化 0~1）。
 
-类别（23 个，按分组排列）：聊天（聊天按钮/聊天输入框/发送键/聊天唤出点/聊天文字气泡）、
-操作（移动摇杆/跳跃键/视角滑动区/动作栏）、交互（点火键/交互键）、
-信息栏（白蜡数量/季蜡数量/光翼数量/设置按钮）、世界元素（烛火/先祖/冥龙/光翼拾取/长凳桌）、
-玩家（已点火玩家/小黑/其他）。
+类别（46 个，与 `app/src/main/assets/yolo/labels.txt` 一致，按分组排列）：
+聊天（bubble/input/send/reveal/chat_text）、操作（joystick/jump/camera/emote_bar/fly_switch/gold_wing_btn）、
+交互（light/interact/hold_interact/sit_interact/piggyback/hug/princess_carry）、
+信息栏（white_candle/season_candle/wing_count/settings/friend_tree）、
+世界元素（candle/spirit/dragon/winged_light/dark_plant/crab/meditation/portal/boat）、
+椅子（bench_stone/bench_wood/bench_other）、玩家（player_lit/player_dark/other）、
+遇境大门（gate_isle…gate_aviary 8 扇）。
+推荐用 `label_gui.py`（46 类 + 智能标注 + 地图标注 + 训练面板入口）；`label.py` 是旧版轻量标注器。
 
 也可以双击 `start_label.bat`，把数据集目录路径拖进窗口。
 

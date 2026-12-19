@@ -38,7 +38,7 @@ UI_CLASSES = [
     34,  # gate_aviary 云巢大门（新类）
 ]
 
-DEFAULT_OUT = Path(r"<workspace>\skyai_train\ui_positions.json")
+DEFAULT_OUT = Path(__file__).resolve().parent / "ui_positions.json"
 
 
 def _collect_centers(labels_dirs):
@@ -150,9 +150,6 @@ def print_summary(positions=None):
 
 if __name__ == "__main__":
     import sys
-    dirs = sys.argv[1:] or [
-        r"<workspace>\skyai_train\train\labels",
-        r"<workspace>\skyai_train\val\labels",
-    ]
+    dirs = sys.argv[1:] or ["train/labels", "val/labels"]   # 在数据集根目录下运行
     compute_ui_positions(dirs)
     print_summary()

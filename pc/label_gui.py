@@ -1012,7 +1012,7 @@ class LabelerApp:
                   font=("Microsoft YaHei", 10)).pack(pady=8)
 
     def _predict_map(self):
-        cls_best = Path(r"<workspace>\skyai_train\runs\sky_cls\weights\best.pt")
+        cls_best = self.data.parent / "skyai_train" / "runs" / "sky_cls" / "weights" / "best.pt"
         if not cls_best.exists():
             self._status_msg("还没有训练过地图分类模型，请先给帧标好地图再训练")
             return
@@ -1099,7 +1099,8 @@ class LabelerApp:
     def _open_train(self):
         from train_panel import TrainPanel
         if self.train_panel is None or not self.train_panel.winfo_exists():
-            self.train_panel = TrainPanel(self.root, self.data, Path(r"<workspace>\skyai_train"))
+            self.train_panel = TrainPanel(self.root, self.data,
+                                          self.data.parent / "skyai_train")
         else:
             self.train_panel.lift()
 
@@ -1263,9 +1264,9 @@ class LabelerApp:
         if self.model is not None:
             return True
         cands = [
+            Path(__file__).resolve().parent.parent / "ml" / "sky_yolo.pt",
             Path(__file__).resolve().parent / "sky_yolo.pt",
-            Path(r"<workspace>\skyai_train\runs\sky_yolo\weights\best.pt"),
-            Path(r"<repo>\ml\runs\sky_yolo\weights\best.pt"),
+            self.data.parent / "skyai_train" / "runs" / "sky_yolo" / "weights" / "best.pt",
         ]
         for p in cands:
             if p.exists():

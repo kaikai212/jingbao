@@ -119,6 +119,11 @@ cd jingbao
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
+### 预编译 APK（Releases）
+
+- 第一个公开版本 **v1.35**（versionCode 630，341MB）已附在 [Releases](https://github.com/kaikai212/jingbao/releases)，文件名 `Jingbao-v1.35.apk`，可直接 `adb install`。
+- 说明：该 APK 是 2026-12-04 的历史构建（versionName 1.35）；仓库 `main` 的源码版本号已经更新到 **1.36 / versionCode 712**，想要最新功能请按上面步骤自行构建。
+
 安装后按应用内「帮助」/教程完成：开启无障碍服务 → 授权录屏 → 配置模型 API Key。
 
 ## 模型与数据

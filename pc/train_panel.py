@@ -29,8 +29,10 @@ from ui_positions import apply_ui_prior, load_ui_positions
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ML_DIR = ROOT_DIR / "ml"
 PC_DIR = ROOT_DIR / "pc"
-DATASET = Path(r"<workspace>\skyai_dataset")
-TRAIN_ROOT = Path(r"<workspace>\skyai_train")
+# 2026-12-19 开源化：默认路径改为「仓库内 dataset/ 与 skyai_train/」，可用环境变量 SKYAI_DATASET / SKYAI_TRAIN 覆盖
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+DATASET = Path(os.environ.get("SKYAI_DATASET", _REPO_ROOT / "dataset"))
+TRAIN_ROOT = Path(os.environ.get("SKYAI_TRAIN", _REPO_ROOT / "skyai_train"))
 RUNS = TRAIN_ROOT / "runs" / "sky_yolo"
 WEIGHTS = RUNS / "weights"
 BACKUPS = RUNS / "backups"
@@ -40,8 +42,8 @@ PY = sys.executable
 
 # 2026-12-18 用户：考卷（exam）—— 只用于打分，不参与训练（独立目录，rebuild_train 只读 skyai_dataset）
 #   结构与标注器一致：<exam>/images/*.jpg + <exam>/labels/<stem>.txt
-#   路径可配置（skyai_train/_exam_dir.txt），默认 <workspace>//skyai_exam
-EXAM_DEFAULT = Path(r"<workspace>//skyai_exam_v2")
+#   路径可配置（skyai_train/_exam_dir.txt），默认 skyai_train/exam_v2（可换目录）
+EXAM_DEFAULT = TRAIN_ROOT / "exam_v2"     # 开源化：默认放 skyai_train/exam_v2（可用「换目录」改）
 EXAM_DIR_FILE = TRAIN_ROOT / "_exam_dir.txt"
 EXAM_EXTS = (".jpg", ".jpeg", ".png")
 
@@ -448,6 +450,16 @@ class TrainPanel(tk.Toplevel):
         super().__init__(master)
         self.dataset = Path(dataset)
         self.train_root = Path(train_root)
+        # 2026-12-19：把模块级路径常量同步为本次传入的 dataset/train_root，
+        #   否则面板内部方法仍用默认占位路径（开源后别人一打开就是坏路径）
+        global DATASET, TRAIN_ROOT, RUNS, CLS_RUNS, YAML, EXAM_DIR_FILE, EXAM_DEFAULT
+        DATASET = self.dataset
+        TRAIN_ROOT = self.train_root
+        RUNS = TRAIN_ROOT / "runs" / "sky_yolo"
+        CLS_RUNS = TRAIN_ROOT / "runs" / "sky_cls"
+        YAML = TRAIN_ROOT / "data.yaml"
+        EXAM_DIR_FILE = TRAIN_ROOT / "_exam_dir.txt"
+        EXAM_DEFAULT = TRAIN_ROOT / "exam_v2"
         self.title("训练 / 测验")
         self.geometry("1120x760")
         self.minsize(940, 620)
